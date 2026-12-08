@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import { useBooks } from '../../context/BooksContext';
+import { addToCart } from '../../redux/actions';
 import PrimaryButton from '../../components/UI/PrimaryButton';
 import Select from '../../components/UI/Select';
 import Loader from '../../components/UI/Loader';
@@ -9,6 +11,7 @@ import './Item.css';
 const Item = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const { getBookById, loading } = useBooks();
 
   const [coverType, setCoverType] = useState('hard');
@@ -41,8 +44,20 @@ const Item = () => {
   const finalPrice = coverType === 'hard' ? book.price : book.price - 80;
 
   const handleAddToCart = () => {
+    const cartItem = {
+      cartItemId: `${book.id}-${coverType}-${language}`,
+      id: book.id,
+      title: book.title,
+      author: book.author,
+      image: book.image,
+      coverType: coverType === 'hard' ? 'Тверда обкладинка' : 'М’яка обкладинка',
+      language: language === 'ua' ? 'Українська' : 'English',
+      price: finalPrice
+    };
+
+    dispatch(addToCart(cartItem));
     setAddedNotice(true);
-    setTimeout(() => setAddedNotice(false), 2000);
+    setTimeout(() => setAddedNotice(false), 1500);
   };
 
   return (

@@ -1,23 +1,26 @@
-.nav-list {
+.main-nav {
   display: flex;
-  list-style: none;
+  align-items: center;
   gap: 24px;
-  margin: 0;
-  padding: 0;
 }
 
-.nav-item a {
+.nav-link {
   text-decoration: none;
-  color: #4a4a4a;
-  font-size: 15px;
+  color: #4b5563;
   font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 4px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
 
-.nav-item a.active,
-.nav-item a:hover {
-  color: #1a1a1a;
-  background-color: #eaeaea;
+.nav-link:hover {
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.nav-link.active {
+  color: #111827;
+  background-color: #e5e7eb;
+  font-weight: 600;
 }

@@ -87,19 +87,16 @@ app.get('/api/books', (req, res) => {
     result = result.filter((b) => b.price <= Number(maxPrice));
   }
 
-  setTimeout(() => {
-    res.json(result);
-  }, 500);
+  res.json(result);
 });
 
+// GET /api/books/:id
 app.get('/api/books/:id', (req, res) => {
   const book = books.find((b) => b.id === Number(req.params.id));
   if (!book) {
     return res.status(404).json({ message: 'Book not found' });
   }
-  setTimeout(() => {
-    res.json(book);
-  }, 300);
+  res.json(book);
 });
 
 app.listen(PORT, () => {
