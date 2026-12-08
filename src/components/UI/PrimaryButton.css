@@ -1,0 +1,30 @@
+.ui-btn {
+  padding: 9px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  font-family: inherit;
+}
+
+.ui-btn-primary {
+  background-color: #2c3e50;
+  color: #ffffff;
+  border: 1px solid #2c3e50;
+}
+
+.ui-btn-primary:hover {
+  background-color: #1f2c39;
+}
+
+.ui-btn-outline {
+  background-color: #ffffff;
+  color: #2c3e50;
+  border: 1px solid #cbd5e1;
+}
+
+.ui-btn-outline:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
